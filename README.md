@@ -20,12 +20,20 @@ The agent loops `llm_call ⇄ tool_node` — the model decides *which* tool to c
 
 ## Setup
 
+Requires **Python 3.9+**. On a fresh clone, recreate the environment from the pinned `requirements.txt` (the `.venv/` folder itself is intentionally **not** committed — it's machine-specific):
+
 ```bash
 python -m venv .venv
-.venv/bin/pip install -U langgraph langchain langchain-anthropic
+.venv/bin/pip install -r requirements.txt
 
 # copy the template and add your key
 cp .env.example .env      # then edit .env: ANTHROPIC_API_KEY=sk-ant-...
+```
+
+To update the pins later after installing/upgrading packages:
+
+```bash
+.venv/bin/pip freeze > requirements.txt
 ```
 
 ## Run
